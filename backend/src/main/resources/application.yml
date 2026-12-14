@@ -27,6 +27,15 @@ spring:
     port: 5672
     username: guest
     password: guest
+    listener:
+      simple:
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 1000ms
+          multiplier: 2
+          max-interval: 5000ms
 
   web:
     cors:
@@ -38,6 +47,11 @@ springdoc:
   api-docs:
     path: /v3/api-docs
 
-# TODO (DESAFIO - RabbitMQ): defina aqui as propriedades da sua topologia (exchange, routing key,
-# filas, DLQ) e leia-as via uma classe de propriedades de configuração (veja o padrão usado
-# em outras configurações do projeto).
+compra-direta:
+  notificacao:
+    exchange: compra-direta.publicacao
+    fila: compra-direta.notificacao
+    routing-key: compra-direta.publicada
+    dead-letter-exchange: compra-direta.notificacao.dlx
+    dead-letter-fila: compra-direta.notificacao.dlq
+    dead-letter-routing-key: compra-direta.notificacao.erro

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+    <changeSet id="001-compras-para-demonstracao-dos-tres-criterios" author="desafio">
+        <sql>
+INSERT INTO compra_direta (numero,objeto,justificativa,modalidade,criterio_julgamento,unidade_compradora_id,categoria_compra_id,status,data_abertura,data_limite_propostas) VALUES ('DEMO-MENOR-PRECO','Demonstração MENOR_PRECO','Massa para apresentação do desafio','DISPENSA_DE_LICITACAO','MENOR_PRECO',1,1,'PUBLICADA',CURRENT_DATE,CURRENT_DATE + 30);
+INSERT INTO item_compra_direta (compra_direta_id,descricao,unidade_medida,quantidade,valor_unitario_estimado) SELECT id,'Item de demonstração','UN',1,200.00 FROM compra_direta WHERE numero='DEMO-MENOR-PRECO';
+INSERT INTO compra_direta_fornecedor (compra_direta_id,fornecedor_id,data_convite) SELECT id,1,CURRENT_TIMESTAMP FROM compra_direta WHERE numero='DEMO-MENOR-PRECO';
+INSERT INTO proposta (compra_direta_id,fornecedor_id,valor_proposto,percentual_desconto,prazo_entrega_dias,data_envio) SELECT id,1,120.00,NULL,5,CURRENT_TIMESTAMP FROM compra_direta WHERE numero='DEMO-MENOR-PRECO';
+INSERT INTO compra_direta_fornecedor (compra_direta_id,fornecedor_id,data_convite) SELECT id,2,CURRENT_TIMESTAMP FROM compra_direta WHERE numero='DEMO-MENOR-PRECO';
+INSERT INTO proposta (compra_direta_id,fornecedor_id,valor_proposto,percentual_desconto,prazo_entrega_dias,data_envio) SELECT id,2,90.00,NULL,5,CURRENT_TIMESTAMP FROM compra_direta WHERE numero='DEMO-MENOR-PRECO';
+INSERT INTO compra_direta_fornecedor (compra_direta_id,fornecedor_id,data_convite) SELECT id,3,CURRENT_TIMESTAMP FROM compra_direta WHERE numero='DEMO-MENOR-PRECO';
+INSERT INTO proposta (compra_direta_id,fornecedor_id,valor_proposto,percentual_desconto,prazo_entrega_dias,data_envio) SELECT id,3,110.00,NULL,5,CURRENT_TIMESTAMP FROM compra_direta WHERE numero='DEMO-MENOR-PRECO';
+
+INSERT INTO compra_direta (numero,objeto,justificativa,modalidade,criterio_julgamento,unidade_compradora_id,categoria_compra_id,status,data_abertura,data_limite_propostas) VALUES ('DEMO-MAIOR-DESCONTO','Demonstração MAIOR_DESCONTO','Massa para apresentação do desafio','DISPENSA_DE_LICITACAO','MAIOR_DESCONTO',1,1,'PUBLICADA',CURRENT_DATE,CURRENT_DATE + 30);
+INSERT INTO item_compra_direta (compra_direta_id,descricao,unidade_medida,quantidade,valor_unitario_estimado) SELECT id,'Item de demonstração','UN',1,200.00 FROM compra_direta WHERE numero='DEMO-MAIOR-DESCONTO';
+INSERT INTO compra_direta_fornecedor (compra_direta_id,fornecedor_id,data_convite) SELECT id,1,CURRENT_TIMESTAMP FROM compra_direta WHERE numero='DEMO-MAIOR-DESCONTO';
+INSERT INTO proposta (compra_direta_id,fornecedor_id,valor_proposto,percentual_desconto,prazo_entrega_dias,data_envio) SELECT id,1,NULL,5.00,5,CURRENT_TIMESTAMP FROM compra_direta WHERE numero='DEMO-MAIOR-DESCONTO';
+INSERT INTO compra_direta_fornecedor (compra_direta_id,fornecedor_id,data_convite) SELECT id,2,CURRENT_TIMESTAMP FROM compra_direta WHERE numero='DEMO-MAIOR-DESCONTO';
+INSERT INTO proposta (compra_direta_id,fornecedor_id,valor_proposto,percentual_desconto,prazo_entrega_dias,data_envio) SELECT id,2,NULL,15.00,5,CURRENT_TIMESTAMP FROM compra_direta WHERE numero='DEMO-MAIOR-DESCONTO';
+INSERT INTO compra_direta_fornecedor (compra_direta_id,fornecedor_id,data_convite) SELECT id,3,CURRENT_TIMESTAMP FROM compra_direta WHERE numero='DEMO-MAIOR-DESCONTO';
+INSERT INTO proposta (compra_direta_id,fornecedor_id,valor_proposto,percentual_desconto,prazo_entrega_dias,data_envio) SELECT id,3,NULL,10.00,5,CURRENT_TIMESTAMP FROM compra_direta WHERE numero='DEMO-MAIOR-DESCONTO';
+
+INSERT INTO compra_direta (numero,objeto,justificativa,modalidade,criterio_julgamento,unidade_compradora_id,categoria_compra_id,status,data_abertura,data_limite_propostas) VALUES ('DEMO-INEXIGIBILIDADE','Demonstração NAO_SE_APLICA','Massa para apresentação do desafio','INEXIGIBILIDADE','NAO_SE_APLICA',1,1,'PUBLICADA',CURRENT_DATE,CURRENT_DATE + 30);
+INSERT INTO item_compra_direta (compra_direta_id,descricao,unidade_medida,quantidade,valor_unitario_estimado) SELECT id,'Item de demonstração','UN',1,200.00 FROM compra_direta WHERE numero='DEMO-INEXIGIBILIDADE';
+INSERT INTO compra_direta_fornecedor (compra_direta_id,fornecedor_id,data_convite) SELECT id,4,CURRENT_TIMESTAMP FROM compra_direta WHERE numero='DEMO-INEXIGIBILIDADE';
+INSERT INTO proposta (compra_direta_id,fornecedor_id,valor_proposto,percentual_desconto,prazo_entrega_dias,data_envio) SELECT id,4,NULL,NULL,5,CURRENT_TIMESTAMP FROM compra_direta WHERE numero='DEMO-INEXIGIBILIDADE';
+        </sql>
+    </changeSet>
+</databaseChangeLog>

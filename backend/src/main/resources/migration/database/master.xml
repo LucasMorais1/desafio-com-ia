@@ -7,5 +7,7 @@
 
     <include file="changelog-001-estrutura.xml" relativeToChangelogFile="true"/>
     <include file="changelog-002-carga-dados.xml" relativeToChangelogFile="true"/>
+    <include file="changelog-003-notificacao-unica.xml" relativeToChangelogFile="true"/>
+    <include file="changelog-004-demonstracao.xml" relativeToChangelogFile="true"/>
 
 </databaseChangeLog>

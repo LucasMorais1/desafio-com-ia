@@ -1,5 +1,9 @@
 package br.com.desafio.compradireta.application.factory.usecase;
 
+import java.util.function.Function;
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -8,6 +12,7 @@ import br.com.desafio.compradireta.domain.interfaces.dataprovider.ICompraDiretaD
 import br.com.desafio.compradireta.domain.interfaces.dataprovider.IFornecedorDataProvider;
 import br.com.desafio.compradireta.domain.interfaces.dataprovider.IPropostaDataProvider;
 import br.com.desafio.compradireta.domain.interfaces.dataprovider.IUnidadeCompradoraDataProvider;
+import br.com.desafio.compradireta.domain.interfaces.integration.IPublicacaoCompraDiretaIntegration;
 import br.com.desafio.compradireta.domain.usecase.compradireta.apurar.ApurarVencedorCompraDiretaUseCase;
 import br.com.desafio.compradireta.domain.usecase.compradireta.atualizar.AtualizarCompraDiretaUseCase;
 import br.com.desafio.compradireta.domain.usecase.compradireta.buscar.BuscarCompraDiretaUseCase;
@@ -15,6 +20,7 @@ import br.com.desafio.compradireta.domain.usecase.compradireta.cancelar.Cancelar
 import br.com.desafio.compradireta.domain.usecase.compradireta.criar.CriarCompraDiretaUseCase;
 import br.com.desafio.compradireta.domain.usecase.compradireta.listar.ListarComprasDiretasUseCase;
 import br.com.desafio.compradireta.domain.usecase.compradireta.publicar.PublicarCompraDiretaUseCase;
+import br.com.desafio.compradireta.domain.usecase.extended.compradireta.apuracao.IApuracaoVencedorStrategy;
 import br.com.desafio.compradireta.domain.usecase.extended.compradireta.validarregras.IValidarRegrasCompraDiretaExtendedUseCase;
 
 @Configuration
@@ -67,9 +73,11 @@ public class CompraDiretaUseCaseFactory {
     }
 
     @Bean
-    public PublicarCompraDiretaUseCase publicarCompraDiretaUseCase(ICompraDiretaDataProvider compraDiretaDataProvider) {
+    public PublicarCompraDiretaUseCase publicarCompraDiretaUseCase(ICompraDiretaDataProvider compraDiretaDataProvider,
+            IPublicacaoCompraDiretaIntegration publicacaoCompraDiretaIntegration) {
         return PublicarCompraDiretaUseCase.builder()
                 .compraDiretaDataProvider(compraDiretaDataProvider)
+                .publicacaoCompraDiretaIntegration(publicacaoCompraDiretaIntegration)
                 .build();
     }
 
@@ -83,10 +91,13 @@ public class CompraDiretaUseCaseFactory {
     @Bean
     public ApurarVencedorCompraDiretaUseCase apurarVencedorCompraDiretaUseCase(
             ICompraDiretaDataProvider compraDiretaDataProvider,
-            IPropostaDataProvider propostaDataProvider) {
+            IPropostaDataProvider propostaDataProvider,
+            List<IApuracaoVencedorStrategy> estrategias) {
         return ApurarVencedorCompraDiretaUseCase.builder()
                 .compraDiretaDataProvider(compraDiretaDataProvider)
                 .propostaDataProvider(propostaDataProvider)
+                .estrategias(estrategias.stream().collect(Collectors.toUnmodifiableMap(
+                        IApuracaoVencedorStrategy::getCriterio, Function.identity())))
                 .build();
     }
 }

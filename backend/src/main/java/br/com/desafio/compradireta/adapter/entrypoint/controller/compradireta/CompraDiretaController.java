@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -78,6 +79,7 @@ public class CompraDiretaController {
     }
 
     @PostMapping("/{id}/publicar")
+    @Transactional
     @Operation(summary = "Publica a compra direta e notifica os fornecedores convidados")
     public ResponseEntity<CompraDiretaResumoOutput> publicar(@PathVariable Long id) {
         return ResponseEntity.ok(publicarCompraDiretaUseCase.executar(id));
